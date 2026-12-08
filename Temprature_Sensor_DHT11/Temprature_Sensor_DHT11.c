@@ -1,14 +1,1 @@
-#include <stdio.h>
-#include "pico/stdlib.h"
-
-
-
-int main()
-{
-    stdio_init_all();
-
-    while (true) {
-        printf("Hello, world!\n");
-        sleep_ms(1000);
-    }
-}
+//Im going to make a temperature sensor using the DHT11 sensor and C11 language standard. The DHT11 is a basic, low-cost digital temperature and humidity sensor. It uses a capacitive humidity sensor and a thermistor to measure the surrounding air, and spits out a digital signal on the data pin (no analog input pins needed).
