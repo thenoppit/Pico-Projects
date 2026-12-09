@@ -1,12 +1,12 @@
 #include <stdio.h>
 #include "pico/stdlib.h"
 
-#define DHT_PIN 15   // GPIO15 (Pico 2 W) — keep clear of the onboard LED/power pins
-#define SENSOR_TIMEOUT_US 5000   // max per-edge timeout; failure returns false
+#define DHT_PIN 15                                                               // GPIO15 (Pico 2 W) — keep clear of the onboard LED/power pins
+#define SENSOR_TIMEOUT_US 5000                                                   // max per-edge timeout; failure returns false
 
 static bool dht11_read(uint8_t *rh, int16_t *temp_c) {
     gpio_init(DHT_PIN);
-    gpio_pull_up(DHT_PIN);       // sensor requires a pull-up on the data line
+    gpio_pull_up(DHT_PIN);   // sensor requires a pull-up on the data line
 
     // Host sends the start pulse: hold the line LOW for >= 18 ms
     gpio_set_dir(DHT_PIN, GPIO_OUT);
