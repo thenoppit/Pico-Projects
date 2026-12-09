@@ -1,19 +1,20 @@
 # Pico Projects
 
-Small experiments for the Raspberry Pi Pico 2 W (RP2350), built with the
-[official Raspberry Pi Pico extension for VS Code](https://marketplace.visualstudio.com/items?itemName=raspberry-pi.raspberry-pi-pico)
+Experiments for the Raspberry Pi Pico 2 W (RP2350) — small demo-style projects
+built with the [official Raspberry Pi Pico extension for VS Code](https://marketplace.visualstudio.com/items?itemName=raspberry-pi.raspberry-pi-pico)
 and the Pico SDK.
+
+Each project is a self-contained Pico SDK CMake project with USB-CDC stdio.
+New projects drop straight into this repo as their own top-level folder with
+their own README and photos of the setup.
 
 ## Projects
 
-### Blinky
-Blinks the on-board LED via the Wireless chip (`CYW43_WL_GPIO_LED_PIN`).
-Closes/opens via `cyw43_arch_gpio_put()` in a loop — around 1 Hz.
-
-### Temprature_Sensor_DHT11
-Skeleton for a DHT11 temperature/humidity reading project (not finished yet —
-the generated project only prints "Hello, world!" with stdio disabled).
-Wiring: DHT11 data pin → a Pico GPIO (e.g. GP15), 3V3, GND, with a pull-up.
+A growing set — check each project folder for what it does, the wiring, and
+the build notes. They range from simple LED demos to analog sensors, and
+each is self-contained: open the folder in VS Code, compile, copy the
+resulting `.uf2` onto the Pico's flash drive, and watch it print on the USB
+serial monitor.
 
 ## Requirements
 
@@ -23,14 +24,17 @@ Wiring: DHT11 data pin → a Pico GPIO (e.g. GP15), 3V3, GND, with a pull-up.
 
 ## Building & uploading
 
-1. Open the project folder (e.g. `Blinky/`) in VS Code
-2. The extension auto-configures CMake on open — click the compile button (status bar)
+1. Open the project folder you want in VS Code
+2. The extension auto-configures CMake — click the one-click compile button
 3. Copy `build/<name>.uf2` onto the Pico's BOOTSEL USB drive
+4. Open a USB serial monitor (`/dev/tty.usbmodem*` on macOS, `/dev/ttyACM*`
+   on Linux) to see the output
 
-## Repo layout
+Output goes over USB-CDC stdio, so the baud rate is nominal — don't worry
+about it.
 
-- `Blinky/` — onboard LED blink demo
-- `Temprature_Sensor_DHT11/` — DHT11 sensor skeleton (in progress)
+## Layout
 
-Each project has its own `.gitignore` (`build/` and `!.vscode/*`). `.DS_Store`
-is currently not ignored — consider adding it to the root `.gitignore`.
+- One top-level folder per project — nothing shared between projects,
+  each has its own `.gitignore` (`build/`) and its own README
+- Root `.gitignore` covers `build/` and `.DS_Store` repo-wide
