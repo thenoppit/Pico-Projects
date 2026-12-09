@@ -3,7 +3,7 @@
 Controls a 3-pin PWM-input laser module from a Pico (RP2040) using a
 button and hardware PWM.
 
-![Laser setup](Laser.jpg)
+![Laser setup](Laser.jpeg)
 
 ## Hardware
 - Raspberry Pi Pico (RP2040)
