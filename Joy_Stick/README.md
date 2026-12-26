@@ -3,8 +3,6 @@
 Reads a 2-axis analog joystick on a Raspberry Pi Pico and prints the
 values over USB serial.
 
-![Joystick wiring](RPI%20Pico%20joy.jpeg)
-
 ## Hardware
 
 ### Parts
