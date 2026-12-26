@@ -6,9 +6,8 @@ per PWM period. The pin outputs a ~256 kHz square wave whose duty cycle
 traces the sine; an RC low-pass reconstructs the analog waveform, which is
 captured live on the Pokit Meter.
 
-| Breadboard setup | Pokit scope capture |
-| --- | --- |
-| ![Bench setup](Pico-Proj-Sinewave.jpeg) | ![Scope capture](Pico-Proj-Sinewave-sageti.jpeg) |
+
+ ![Bench setup](Pico-Proj-Sinewave.jpeg) ![Scope capture](Pico-Proj-Sinewave-sageti.jpeg)
 
 *Measured on the Pokit oscilloscope: 1000.98 Hz, ≈1.35 Vpp (0.48 V RMS),
 500 mV/Div AC @ 500 µs/Div.*
